@@ -143,7 +143,8 @@ final class AppModel: ObservableObject {
     }
 
     var nextEvent: CalendarEvent? {
-        upcomingEvents.first(where: { $0.startAt > .now })
+        let now = Date.now
+        return upcomingEvents.first { $0.startAt > now && Calendar.current.isDate($0.startAt, inSameDayAs: now) }
     }
 
     var writableCalendars: [CalendarChoice] {

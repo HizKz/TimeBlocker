@@ -50,8 +50,7 @@ struct MenuBarStatusLabel: View {
                     eventTime = minutes == 0 ? "あと\(hours)時間" : "あと\(hours)時間\(minutes)分"
                 }
             } else {
-                let day = Calendar.current.isDateInToday(event.startAt) ? "" : "明日 "
-                eventTime = day + event.startAt.formatted(date: .omitted, time: .shortened)
+                eventTime = event.startAt.formatted(date: .omitted, time: .shortened)
             }
             let title = String(event.title.prefix(13))
             eventSummary = "\(eventTime) \(title)"
